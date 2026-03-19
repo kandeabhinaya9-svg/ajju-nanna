@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Ajay 💖</title>
+
+<style>
+
+/* 🔥 BODY */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#2b0000,#4b0000,#800020,#ff0033);
+    background-size:400% 400%;
+    animation:bgMove 8s ease infinite;
+    color:white;
+
+    /* ✅ SCROLL FIX */
+    overflow-y:auto;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:20px;
+    font-size:36px;
+    font-weight:bold;
+    color:#ff4d6d;
+    text-shadow:0 0 20px #ff1a4d,0 0 40px #ff1a4d;
+}
+
+/* CONTAINER */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* ✅ FIX */
+    min-height:100vh;
+    padding:40px 0;
+}
+
+/* CARD */
+.card{
+    width:60%;
+    max-width:600px; /* ✅ RESPONSIVE FIX */
+    padding:40px;
+    border-radius:25px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 25px #ff0033,0 0 50px rgba(255,0,50,0.6);
+    text-align:center;
+}
+
+/* TEXT */
+p{
+    font-size:18px;
+    margin-top:25px;
+}
+
+/* INPUT */
+input{
+    width:80%;
+    padding:14px;
+    border-radius:25px;
+    border:none;
+    margin:12px;
+    outline:none;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    font-size:16px;
+    text-align:center;
+}
+
+input::placeholder{
+    color:#ffb3c6;
+}
+
+input:focus{
+    background:rgba(255,255,255,0.12);
+    box-shadow:0 0 15px #ff1a4d;
+}
+
+/* BUTTON */
+button{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff0033,#ff1a4d);
+    color:white;
+    cursor:pointer;
+    margin:20px;
+    font-size:16px;
+    box-shadow:0 0 15px #ff0033;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* MESSAGE */
+#msg{
+    margin-top:20px;
+    font-size:20px;
+    color:#ffccd5;
+}
+
+/* 💥 BLAST */
+.pop{
+    position:absolute;
+    font-size:30px;
+    pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>💖 Ajay, Do You Know Me? 💖</header>
+
+<div class="container">
+<div class="card">
+
+<p>Manam first parichayam aina date?</p>
+<input id="q1" placeholder="Type here...">
+
+<p>Nuvvu nenu relation loki vachina roju eppudu?</p>
+<input id="q2" placeholder="Type here...">
+
+<p>Nenu ninnu ekkuvaga em ani pilustha?</p>
+<input id="q3" placeholder="Type here...">
+
+<p>Nuv nannu miss aytunava?</p>
+<input id="q4" placeholder="Type here...">
+
+<p>Nak istam aina food enti?</p>
+<input id="q5" placeholder="Type here...">
+
+<br>
+
+<button onclick="check()">Unlock ❤️</button>
+
+<h2 id="msg"></h2>
+
+</div>
+</div>
+
+<script>
+
+/* ANSWERS */
+function check(){
+let a1=q1.value.toLowerCase();
+let a2=q2.value.toLowerCase();
+let a3=q3.value.toLowerCase();
+let a4=q4.value.toLowerCase();
+let a5=q5.value.toLowerCase();
+
+if(
+a1=="april 2" &&
+a2=="april 15" &&
+a3=="ajju" &&
+a4=="ledhu" &&
+a5=="ajay"
+){
+msg.innerHTML="💖 Aww Ajay... you know me so well 😘";
+
+blastEffect();
+
+setTimeout(()=>{
+msg.innerHTML="Unlocking something special for you 💋";
+},1200);
+
+setTimeout(()=>{
+location="letter.html";
+},2500);
+
+}else{
+msg.innerHTML="😜 Wrong answer Ajay... try again!";
+}
+}
+
+/* 💥 BLAST */
+function blastEffect(){
+let emojis=["💋","❤️","💖","😘","🔥"];
+
+for(let i=0;i<50;i++){
+
+let e=document.createElement("div");
+e.className="pop";
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+let x=window.innerWidth/2;
+let y=window.innerHeight/2;
+
+e.style.left=x+"px";
+e.style.top=y+"px";
+
+document.body.appendChild(e);
+
+let angle=Math.random()*2*Math.PI;
+let distance=Math.random()*400+100;
+
+let dx=Math.cos(angle)*distance;
+let dy=Math.sin(angle)*distance;
+
+let start=null;
+
+function animate(time){
+if(!start) start=time;
+let progress=time-start;
+
+let moveX=dx*(progress/800);
+let moveY=dy*(progress/800);
+
+e.style.transform=`translate(${moveX}px,${moveY}px) scale(${1.5 - progress/800})`;
+e.style.opacity=1 - progress/800;
+
+if(progress<800){
+requestAnimationFrame(animate);
+}else{
+e.remove();
+}
+}
+
+requestAnimationFrame(animate);
+}
+}
+
+</script>
+
+</body>
+</html>

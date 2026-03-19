@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Ajay 💌</title>
+
+<style>
+
+/* 🔥 BODY */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#2b0000,#4b0000,#800020,#ff0033);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+    color:white;
+}
+
+/* BACKGROUND ANIMATION */
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* 💎 MAIN WRAPPER (IMPORTANT FIX) */
+.wrapper{
+    min-height:100vh;
+    padding-bottom:50px;
+}
+
+/* 💎 BOX */
+.box{
+    width:65%;
+    margin:80px auto;
+    padding:50px;
+    background:rgba(0,0,0,0.5);
+    border-radius:25px;
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 40px #ff0033,0 0 80px rgba(255,0,50,0.5);
+    line-height:2;
+    color:#ffd6e0;
+    animation:fade 2s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(30px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+h1{
+    color:#ff4d6d;
+    font-size:36px;
+    text-shadow:0 0 15px #ff1a4d,0 0 30px #ff1a4d;
+}
+
+/* TEXT */
+#text{
+    font-size:18px;
+    text-align:left;
+    white-space:pre-line;
+}
+
+/* BUTTON */
+button{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff0033,#ff1a4d);
+    color:white;
+    margin-top:30px;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 0 15px #ff0033;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 25px #ff0033,0 0 50px #ff0033;
+}
+
+/* 💖 HEARTS (FIXED) */
+.heart{
+    position:fixed; /* 🔥 IMPORTANT CHANGE */
+    font-size:20px;
+    animation:float 6s linear infinite;
+    opacity:0.7;
+    pointer-events:none;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-10vh) scale(1.2);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper"> <!-- ✅ WRAPPER FIX -->
+
+<div class="box">
+
+<h1>💌 Dear Ajjuu Kannaya 💌</h1>
+
+<p id="text"></p>
+
+<button onclick="go()">See Our Memories 📸</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* 💖 LETTER */
+let msg=`oy nanna ❤️,
+
+ nuvu na life loki ochinna degara nuchi nen happy ga unna
+ nak ninnu odhulkovali ani leka ne ani godavalu ani aytunai ;
+ nuv lekapothe nen undalenu ga  ninnu daddy ani pilchina roje nve 
+ ardam chysuko nak nv enta special ani ;
+ manam enni godavalu padina enta kotukuna 
+ last ki nv na degariki nen ni degariki ostaaa;
+ i love you so much nanna, i miss you raa ;
+ kasta time nak echi natho undu ;
+ gurthundaaaaa frst meet lo manam kalsinamo bayyam bayyam ga
+ and 2nd meet lo direct kiss ay aypoyindiiiii , hehehee 
+ ah roj intik poi goram gaaa blushh ainaaaa
+ nen collage nuchi ragane alsipoyav ani nanu pasndukopetti
+ nuvu kitchen illu motam nanu ibbandi peytodhu ani 
+ comfort ga caring ga chusukunav ;
+ periods anapudhuuu diamond la chusukunav kani evi anta pakkana unapude
+ nuv dooram elipothe ela evar chusukuntar nuvu tappa  so nanna ardam 
+ chesukoni nak antu koncham time and prema este nen enta happy ga untano telusu
+ nak ninnu miss chesukovali ani asal ledhu nanna ;
+
+ i love forever and forever daddyyyy
+
+ ajjuuu i love ra mentalodaaa
+
+
+You are my today, my tomorrow...
+and everything in between 💍💫`;
+
+/* TYPING */
+let i=0;
+
+function type(){
+    if(i<msg.length){
+        text.innerHTML+=msg[i];
+        i++;
+        setTimeout(type,25);
+    }
+}
+type();
+
+/* BUTTON */
+function go(){
+location="memories.html";
+}
+
+/* 💖 HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=["💖","❤️","💕"][Math.floor(Math.random()*3)];
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},400);
+
+</script>
+
+</body>
+</html>

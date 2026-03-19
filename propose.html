@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Forever 💍</title>
+
+<style>
+
+/* 🔥 BODY */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#1a0000,#3b0000,#800020);
+    background-size:400% 400%;
+    animation:bgMove 10s ease infinite;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    overflow:hidden;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* 💎 BOX */
+.box{
+    text-align:center;
+    padding:50px;
+    border-radius:25px;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(12px);
+    box-shadow:0 0 40px rgba(255,0,50,0.6);
+}
+
+/* 💖 TITLE */
+h1{
+    font-size:32px;
+    letter-spacing:1px;
+    text-shadow:0 0 20px #ff1a4d;
+}
+
+/* BUTTONS */
+button{
+    padding:14px 30px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    margin:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* YES BUTTON */
+.yes{
+    background:linear-gradient(45deg,#ff0033,#ff1a4d);
+    color:white;
+    box-shadow:0 0 20px #ff0033;
+}
+
+.yes:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 40px #ff0033;
+}
+
+/* NO BUTTON */
+#no{
+    position:absolute;
+    background:white;
+    color:#ff0033;
+}
+
+/* MESSAGE */
+#msg{
+    margin-top:20px;
+    font-size:20px;
+    color:#ffd6e0;
+    font-style:italic;
+    text-shadow:0 0 10px #ff1a4d;
+}
+
+/* 💥 HEART BURST */
+.heart{
+    position:absolute;
+    font-size:25px;
+    animation:blast 1s linear forwards;
+}
+
+@keyframes blast{
+    0%{transform:scale(0);}
+    100%{transform:translateY(-200px) scale(1.5);opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>💖 Ajay… would you stay with me forever? 💖</h1>
+
+<button class="yes" onclick="yes()">Yes ❤️</button>
+<button id="no" onmouseover="run()">No</button>
+
+<h2 id="msg"></h2>
+
+</div>
+
+<script>
+
+/* 💎 POSH MESSAGES */
+let noTexts=[
+"Are you really feeling that, Ajay? 😌",
+"yes noku bangrammm💖",
+"ninna ne anav ga nanna eliponu ani✨",
+" kiss estaa yess nokuthheeeeeee❤️",
+"sare edey last chance ummmmmahhhhh ummmahh yes noku 😉",
+"I know you’ll choose what truly feels right… 💫"
+];
+
+let index=0;
+
+/* 💖 YES CLICK */
+function yes(){
+msg.innerHTML="💖 I knew your heart would choose mine… always ❤️";
+
+/* 💥 HEART CELEBRATION */
+for(let i=0;i<40;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML=["💖","❤️","💕","💘"][Math.floor(Math.random()*4)];
+
+h.style.left="50vw";
+h.style.top="50vh";
+
+let x=(Math.random()-0.5)*500;
+let y=(Math.random()-0.5)*500;
+
+h.style.transform=`translate(${x}px,${y}px)`;
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),1000);
+}
+}
+
+/* 😏 CLASSY NO BUTTON */
+function run(){
+let btn=document.getElementById("no");
+
+/* move smoothly */
+btn.style.top=Math.random()*80+"vh";
+btn.style.left=Math.random()*80+"vw";
+
+/* elegant teasing message */
+msg.innerHTML=noTexts[index % noTexts.length];
+index++;
+}
+
+/* click also escapes */
+document.getElementById("no").addEventListener("click",run);
+
+</script>
+
+</body>
+</html>
